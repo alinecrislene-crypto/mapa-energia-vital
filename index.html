@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Fluxo à Paz — Mapa da Sua Energia Vital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rose: #C0728E;
+  --rose-deep: #993556;
+  --rose-pale: #FBEAF0;
+  --rose-border: #ED93B1;
+  --sage: #639922;
+  --sage-deep: #3B6D11;
+  --sage-pale: #EAF3DE;
+  --sage-border: #C0DD97;
+  --gold: #BA7517;
+  --gold-pale: #FAEEDA;
+  --gold-border: #FAC775;
+  --plum: #7F6BBB;
+  --plum-light: #A091C8;
+  --plum-pale: #EEEDFE;
+  --plum-border: #C8BEEF;
+  --teal: #1D9E75;
+  --teal-pale: #E1F5EE;
+  --text: #2a2326;
+  --text-muted: #6b5e64;
+  --border: rgba(0,0,0,0.08);
+  --bg: #fffdfb;
+  --bg2: #faf6f3;
+  --bg3: #f3ede9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f3eef0;
+    --text-muted: #b0a3a8;
+    --border: rgba(255,255,255,0.09);
+    --bg: #1a1518;
+    --bg2: #221c1f;
+    --bg3: #281f23;
+    --rose-pale: #2e1620;
+    --rose-border: #993556;
+    --sage-pale: #1a2a0f;
+    --sage-border: #3B6D11;
+    --gold-pale: #2a2008;
+    --gold-border: #85500b;
+    --plum-pale: #1e1830;
+    --plum-border: #4a3d7a;
+    --teal-pale: #04342c;
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.container { max-width: 720px; margin: 0 auto; padding: 0 1.75rem; }
+
+/* HERO */
+.hero { text-align: center; padding: 4.5rem 0 3rem; }
+
+.hero-mandala { width: 96px; height: 96px; margin: 0 auto 1.75rem; }
+
+.hero-eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 1.25rem;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
+}
+.hero-title em { font-style: italic; color: var(--sage); }
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+  font-weight: 300;
+  max-width: 460px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* DIVIDER */
+.divider { display: flex; align-items: center; gap: 1rem; margin: 3.5rem 0; }
+.d-line { flex: 1; height: 0.5px; background: var(--border); }
+.d-mark { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+
+/* SECTION */
+.section { margin-bottom: 3rem; }
+.eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.6rem; }
+.eb-rose { color: var(--rose); }
+.eb-sage { color: var(--sage); }
+.eb-gold { color: var(--gold); }
+.eb-plum { color: var(--plum-light); }
+.eb-teal { color: var(--teal); }
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.body-text { font-size: 14px; color: var(--text-muted); line-height: 1.85; margin-bottom: 1rem; }
+
+/* TWO PATHS */
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1.5rem; }
+
+.path-col {
+  border-radius: 14px;
+  padding: 1.5rem 1.35rem;
+}
+.path-drain { background: var(--rose-pale); border: 0.5px solid var(--rose-border); }
+.path-flow { background: var(--sage-pale); border: 0.5px solid var(--sage-border); }
+
+.path-head { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+.path-head svg { width: 18px; height: 18px; }
+.path-name { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; }
+.path-drain .path-name { color: var(--rose-deep); }
+.path-flow .path-name { color: var(--sage-deep); }
+
+.path-system { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; font-weight: 500; }
+.path-drain .path-system { color: var(--rose); }
+.path-flow .path-system { color: var(--sage); }
+
+.path-chain { display: flex; flex-direction: column; gap: 6px; }
+.chain-word {
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chain-word::before { content: '↓'; font-size: 11px; opacity: 0.4; }
+.chain-word:first-child::before { content: '•'; }
+.path-drain .chain-word { color: var(--rose-deep); }
+.path-flow .chain-word { color: var(--sage-deep); }
+
+/* WORD DICTIONARY */
+.word-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 1.5rem; }
+
+.word-card {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.word-card:hover { border-color: var(--plum-border); }
+.word-card.open { border-color: var(--plum); }
+
+.word-head { display: flex; align-items: center; gap: 12px; }
+
+.word-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.dot-drain { background: var(--rose); }
+.dot-flow { background: var(--sage); }
+.dot-bridge { background: var(--gold); }
+
+.word-name { font-size: 14px; font-weight: 500; flex: 1; }
+.word-tag {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.tag-drain { background: var(--rose-pale); color: var(--rose-deep); }
+.tag-flow { background: var(--sage-pale); color: var(--sage-deep); }
+.tag-bridge { background: var(--gold-pale); color: var(--gold); }
+
+.word-chevron { font-size: 14px; color: var(--text-muted); transition: transform 0.25s; }
+.word-card.open .word-chevron { transform: rotate(180deg); }
+
+.word-body {
+  display: none;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 0.5px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+.word-card.open .word-body { display: block; }
+
+.word-life {
+  margin-top: 0.6rem;
+  font-size: 12px;
+  color: var(--plum);
+  background: var(--plum-pale);
+  border-left: 2px solid var(--plum-border);
+  border-radius: 6px;
+  padding: 0.55rem 0.8rem;
+  line-height: 1.65;
+}
+
+/* CHART CONTAINERS */
+.chart-card {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+.chart-title { font-size: 14px; font-weight: 500; margin-bottom: 0.3rem; }
+.chart-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.6; }
+.chart-wrap { position: relative; height: 300px; }
+.chart-wrap.tall { height: 360px; }
+
+/* GAME */
+.game-box {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 3rem;
+}
+
+.game-header { text-align: center; margin-bottom: 1.5rem; }
+.game-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; margin-bottom: 0.4rem; }
+.game-intro { font-size: 13px; color: var(--text-muted); line-height: 1.7; max-width: 440px; margin: 0 auto; }
+
+.energy-bar-wrap { margin: 1.5rem 0; }
+.energy-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+.energy-track { height: 14px; border-radius: 20px; background: var(--bg3); overflow: hidden; border: 0.5px solid var(--border); }
+.energy-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose) 0%, var(--gold) 50%, var(--sage) 100%);
+  width: 50%;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  border-radius: 20px;
+}
+.energy-value { text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; margin-top: 0.5rem; }
+.energy-state { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: -0.25rem; }
+
+.scenario {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  margin: 1.5rem 0;
+  min-height: 80px;
+}
+.scenario-num { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-weight: 500; margin-bottom: 0.5rem; }
+.scenario-text { font-size: 14.5px; line-height: 1.6; }
+
+.choices { display: flex; flex-direction: column; gap: 10px; }
+.choice-btn {
+  text-align: left;
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  font-size: 13.5px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1.5;
+}
+.choice-btn:hover { border-color: var(--plum); background: var(--plum-pale); }
+.choice-btn:disabled { cursor: default; opacity: 0.55; }
+
+.feedback {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.feedback.show { display: block; }
+.feedback.flow { background: var(--sage-pale); border: 0.5px solid var(--sage-border); color: var(--sage-deep); }
+.feedback.drain { background: var(--rose-pale); border: 0.5px solid var(--rose-border); color: var(--rose-deep); }
+
+.game-next {
+  display: none;
+  margin: 1rem auto 0;
+  background: var(--sage);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 10px 28px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+.game-next.show { display: block; }
+.game-next:hover { background: var(--sage-deep); }
+
+.game-result { display: none; text-align: center; padding: 1rem 0; }
+.game-result.show { display: block; }
+.result-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; margin-bottom: 0.75rem; }
+.result-body { font-size: 13.5px; color: var(--text-muted); line-height: 1.8; max-width: 440px; margin: 0 auto 1.25rem; }
+
+/* PLAN FOR HER */
+.plan-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 1.5rem; }
+.plan-item {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.plan-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.plan-icon svg { width: 16px; height: 16px; }
+.plan-title { font-size: 13.5px; font-weight: 500; margin-bottom: 0.3rem; }
+.plan-body { font-size: 12.5px; color: var(--text-muted); line-height: 1.7; }
+
+/* DAILY RHYTHM */
+.rhythm { display: flex; flex-direction: column; gap: 0; margin-top: 1.5rem; }
+.rhythm-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 16px;
+  padding: 1rem 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.rhythm-time { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--gold); }
+.rhythm-what { font-size: 13px; font-weight: 500; margin-bottom: 0.2rem; }
+.rhythm-detail { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+/* CLOSING */
+.closing { padding: 2.5rem 0 5rem; border-top: 0.5px solid var(--border); text-align: center; }
+.closing-quote { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 300; font-style: italic; line-height: 1.5; max-width: 480px; margin: 0 auto 1rem; }
+.closing-attr { font-size: 11px; color: var(--text-muted); letter-spacing: 0.06em; }
+
+@media (max-width: 540px) {
+  .hero-title { font-size: 34px; }
+  .paths { grid-template-columns: 1fr; }
+  .rhythm-row { grid-template-columns: 70px 1fr; gap: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-mandala">
+      <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="48" cy="48" r="46" stroke="#ED93B1" stroke-width="0.6"/>
+        <circle cx="48" cy="48" r="36" stroke="#C0DD97" stroke-width="0.6"/>
+        <circle cx="48" cy="48" r="26" stroke="#A091C8" stroke-width="0.5"/>
+        <polygon points="48,20 66,58 30,58" fill="none" stroke="#639922" stroke-width="0.9"/>
+        <polygon points="48,76 30,38 66,38" fill="none" stroke="#C0728E" stroke-width="0.9"/>
+        <circle cx="48" cy="48" r="7" fill="#A091C8" fill-opacity="0.3"/>
+        <circle cx="48" cy="48" r="3" fill="#7F6BBB"/>
+      </svg>
+    </div>
+    <p class="hero-eyebrow">Mapa da sua energia vital · Para você</p>
+    <h1 class="hero-title">Da resistência<br>ao <em>fluxo</em></h1>
+    <p class="hero-sub">Suas 25 palavras não são uma lista — são dois caminhos que disputam a sua energia todos os dias. Aqui está o mapa de como sair de um e habitar o outro.</p>
+  </div>
+
+  <div class="divider"><div class="d-line"></div><div class="d-mark">a descoberta central</div><div class="d-line"></div></div>
+
+  <!-- TWO PATHS -->
+  <div class="section">
+    <p class="eyebrow eb-gold">A lógica por trás de tudo</p>
+    <h2 class="section-title">Dois caminhos, uma escolha<br>repetida o dia inteiro</h2>
+    <p class="body-text">Cada palavra que você trouxe pertence a um de dois fluxos. Um drena você e alimenta o cansaço e a tristeza. O outro te recarrega e te traz paz. A maturidade emocional não é nunca cair no primeiro — é perceber mais rápido quando caiu, e saber o caminho de volta.</p>
+
+    <div class="paths">
+      <div class="path-col path-drain">
+        <div class="path-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="1.5" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <div class="path-name">O que drena</div>
+        </div>
+        <div class="path-system">Sistema simpático · luta ou fuga</div>
+        <div class="path-chain">
+          <div class="chain-word">Resistência</div>
+          <div class="chain-word">Ego / eu conceitual</div>
+          <div class="chain-word">Julgamento</div>
+          <div class="chain-word">Tempo psicológico</div>
+          <div class="chain-word">Desperdício de energia</div>
+        </div>
+      </div>
+
+      <div class="path-col path-flow">
+        <div class="path-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"><path d="M3 12c4-6 14-6 18 0-4 6-14 6-18 0z"/><circle cx="12" cy="12" r="3"/></svg>
+          <div class="path-name">O que recarrega</div>
+        </div>
+        <div class="path-system">Sistema parassimpático · descanso</div>
+        <div class="path-chain">
+          <div class="chain-word">Soltar / aceitação</div>
+          <div class="chain-word">Flexibilidade</div>
+          <div class="chain-word">Confiar na vida</div>
+          <div class="chain-word">Presença / atenção</div>
+          <div class="chain-word">Fluir · economia de energia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="d-line"></div><div class="d-mark">o dicionário da sua vida</div><div class="d-line"></div></div>
+
+  <!-- WORD DICTIONARY -->
+  <div class="section">
+    <p class="eyebrow eb-plum">Reorganizadas e explicadas</p>
+    <h2 class="section-title">Cada palavra,<br>traduzida para o seu dia</h2>
+    <p class="body-text">Toque em cada uma para abrir a explicação e ver como ela aparece na sua rotina com as crianças e em casa. Estão agrupadas em três famílias: <strong>o que drena</strong> (rosa), <strong>o que recarrega</strong> (verde) e <strong>as pontes</strong> que te levam de um lado ao outro (dourado).</p>
+
+    <div class="word-grid" id="words"></div>
+  </div>
+
+  <div class="divider"><div class="d-line"></div><div class="d-mark">os gráficos da sua energia</div><div class="d-line"></div></div>
+
+  <!-- CHARTS -->
+  <div class="section">
+    <p class="eyebrow eb-teal">Visualizando o invisível</p>
+    <h2 class="section-title">Como essas forças<br>se relacionam</h2>
+    <p class="body-text">Três formas de enxergar a mesma verdade: quanto mais você vive no fluxo, mais energia, paz e criatividade aparecem — sem esforço extra.</p>
+
+    <div class="chart-card">
+      <div class="chart-title">O balanço da sua energia</div>
+      <div class="chart-sub">Quanto cada estado interno consome ou devolve da sua energia diária. Valores negativos drenam; positivos recarregam.</div>
+      <div class="chart-wrap tall"><canvas id="chartBalance"></canvas></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Resistência × Aceitação ao longo do dia</div>
+      <div class="chart-sub">À medida que a resistência cai e a aceitação sobe, sua energia disponível cresce. Eles se movem como uma gangorra.</div>
+      <div class="chart-wrap"><canvas id="chartSeesaw"></canvas></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Seu perfil de florescimento</div>
+      <div class="chart-sub">As seis qualidades que sustentam uma vida fluida. O caminho é expandir o verde — sem precisar que esteja perfeito.</div>
+      <div class="chart-wrap"><canvas id="chartRadar"></canvas></div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="d-line"></div><div class="d-mark">o jogo do fluxo</div><div class="d-line"></div></div>
+
+  <!-- GAME -->
+  <div class="game-box">
+    <div class="game-header">
+      <div class="game-title">O jogo do fluxo</div>
+      <p class="game-intro">Cinco momentos comuns do seu dia. Em cada um, escolha entre resistir ou fluir — e veja sua energia subir ou descer. Não há resposta certa para julgar você; há aprendizado.</p>
+    </div>
+
+    <div class="energy-bar-wrap">
+      <div class="energy-label"><span>Drenada</span><span>Sua energia</span><span>Em paz</span></div>
+      <div class="energy-track"><div class="energy-fill" id="energyFill"></div></div>
+      <div class="energy-value" id="energyValue">50</div>
+      <div class="energy-state" id="energyState">equilíbrio</div>
+    </div>
+
+    <div id="gamePlay">
+      <div class="scenario">
+        <div class="scenario-num" id="scenarioNum">Momento 1 de 5</div>
+        <div class="scenario-text" id="scenarioText"></div>
+      </div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="game-next" id="gameNext" onclick="nextScenario()">próximo momento →</button>
+    </div>
+
+    <div class="game-result" id="gameResult">
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-body" id="resultBody"></div>
+      <button class="game-next show" style="margin:0 auto;" onclick="restartGame()">jogar de novo ↺</button>
+    </div>
+  </div>
+
+  <div class="divider"><div class="d-line"></div><div class="d-mark">o seu plano real</div><div class="d-line"></div></div>
+
+  <!-- PLAN -->
+  <div class="section">
+    <p class="eyebrow eb-teal">Do conceito à sua casa</p>
+    <h2 class="section-title">Seu máximo potencial,<br>na vida que você tem agora</h2>
+    <p class="body-text">Você não precisa de mais horas no dia. Precisa de uma forma diferente de habitar as horas que já tem. Aqui está o seu plano, desenhado em cima do que você me contou — duas crianças pequenas, casa, o desejo de voltar a criar.</p>
+
+    <div class="plan-grid">
+      <div class="plan-item">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div>
+          <div class="plan-title">Cuidar de você primeiro — sem culpa</div>
+          <div class="plan-body">15 minutos só seus antes das crianças acordarem: um chá, uma respiração, um momento com Deus. Não é luxo, é a base. Você não consegue dar de um copo vazio. O autocuidado é a economia de energia em forma de hábito.</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div>
+          <div class="plan-title">Planejar a casa em blocos, não em listas infinitas</div>
+          <div class="plan-body">Use seu olhar de arquiteta: pense em zonas e fluxos. Domingo à noite, defina 3 prioridades da semana (não 30). Refeições planejadas em 4-5 receitas que rodam. Menos decisão no dia a dia = menos desperdício de energia.</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
+        <div>
+          <div class="plan-title">Alimentar a família com simplicidade nutritiva</div>
+          <div class="plan-body">Comece pequeno: uma cor nova de vegetal por refeição, água no lugar de sucos, cozinhar em maior quantidade 2× na semana. Envolva o de 4 anos em lavar e mexer — vira momento educativo e criativo ao mesmo tempo.</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+        <div>
+          <div class="plan-title">Momentos criativos com as crianças</div>
+          <div class="plan-body">20 minutos de "tempo da mamãe artista" algumas vezes na semana: massinha, tinta, construir com caixas (seu lado arquiteta adora isso). Para o bebê de 10 meses, texturas e cores. Presença vale mais que duração — qualidade, não quantidade.</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-7-5.5-7-10a7 7 0 0114 0c0 4.5-7 10-7 10z"/></svg></div>
+        <div>
+          <div class="plan-title">Reconectar com o esposo na presença</div>
+          <div class="plan-body">15 minutos sem telas depois que as crianças dormem. Compartilhe o que você sentiu no dia — não os afazeres, mas os sentimentos. Compartilhar o que sente é o oposto de guardar; é o que mantém o relacionamento vivo e te tira da solidão.</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"><path d="M2 3h20v14H2z"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div>
+          <div class="plan-title">Voltar a criar — no seu tempo</div>
+          <div class="plan-body">Você é arquiteta, e isso não evaporou. Comece pequeno e conciliável: um curso online curto, design de interiores remoto, projetos pontuais, ilustração. Não precisa ser tudo agora. Plante a semente sem cobrar a colheita imediata — isso é confiar na vida.</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div>
+        <div>
+          <div class="plan-title">Cuidar da depressão como uma prioridade, não um detalhe</div>
+          <div class="plan-body">Manter acompanhamento profissional não é opcional — é o alicerce de tudo aqui. Histórico de depressão pede uma rede: terapeuta, e médico se indicado. Pedir ajuda não é fraqueza; é a forma mais inteligente de proteger você e sua família.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="d-line"></div><div class="d-mark">um ritmo possível</div><div class="d-line"></div></div>
+
+  <!-- DAILY RHYTHM -->
+  <div class="section">
+    <p class="eyebrow eb-gold">Um exemplo, não uma regra</p>
+    <h2 class="section-title">Um dia que flui<br>em vez de drenar</h2>
+    <p class="body-text">Não é um cronograma rígido para você cumprir e se cobrar. É uma sugestão de como ancorar pequenos momentos de presença em meio ao caos lindo e real de criar duas crianças.</p>
+
+    <div class="rhythm">
+      <div class="rhythm-row">
+        <div class="rhythm-time">Manhã</div>
+        <div>
+          <div class="rhythm-what">15 min só seus, antes de tudo</div>
+          <div class="rhythm-detail">Respiração, oração ou silêncio. Defina uma intenção para o dia — uma palavra, como "paciência" ou "presença".</div>
+        </div>
+      </div>
+      <div class="rhythm-row">
+        <div class="rhythm-time">Dia</div>
+        <div>
+          <div class="rhythm-what">Presença em blocos, não o dia inteiro</div>
+          <div class="rhythm-detail">Você não precisa estar 100% presente o tempo todo — isso é impossível. Escolha 2-3 momentos para estar inteira: a refeição, o banho, uma brincadeira.</div>
+        </div>
+      </div>
+      <div class="rhythm-row">
+        <div class="rhythm-time">Tarde</div>
+        <div>
+          <div class="rhythm-what">20 min criativos com os filhos</div>
+          <div class="rhythm-detail">Arte, construção, natureza. Quando o de 4 anos está absorto, o bebê observa — e você recarrega vendo eles criarem.</div>
+        </div>
+      </div>
+      <div class="rhythm-row">
+        <div class="rhythm-time">Noite</div>
+        <div>
+          <div class="rhythm-what">Reconexão e descompressão</div>
+          <div class="rhythm-detail">Compartilhar com o esposo o que sentiu. Depois, soltar o dia: o que ficou por fazer pode esperar. Amanhã recomeça.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <p class="closing-quote">"Aquilo a que você resiste, persiste.<br>Aquilo que você acolhe, se transforma.<br>Você não precisa lutar contra a vida<br>— você pode confiar nela."</p>
+    <p class="closing-attr">Mapa da energia vital · inspirado em A Doença Como Caminho</p>
+  </div>
+
+</div>
+
+<script>
+// ─── WORD DICTIONARY DATA ───
+const words = [
+  { name: 'Resistência', type: 'drain', tag: 'drena',
+    body: 'É o "não" interno à realidade do que está acontecendo. Quando o bebê acorda à noite e você pensa "isso não deveria estar acontecendo", a resistência cria sofrimento em cima do cansaço. O cansaço é real; o sofrimento extra vem da resistência.',
+    life: 'Em casa: a bagunça vai existir com crianças pequenas. Resistir a ela gasta energia que você poderia usar para brincar.' },
+  { name: 'Ego', type: 'drain', tag: 'drena',
+    body: 'A parte de você que precisa estar certa, no controle, ser aprovada. Útil em doses, mas quando lidera, transforma tudo em ameaça ou comparação. O ego diz "uma boa mãe daria conta de tudo sozinha".',
+    life: 'O ego é quem te faz comparar sua casa com a do Instagram. Colocá-lo no lugar é lembrar: você não precisa provar nada.' },
+  { name: 'Julgamento', type: 'drain', tag: 'drena',
+    body: 'Rotular tudo como bom/ruim, certo/errado — inclusive você mesma. O julgamento é o combustível favorito da depressão: "sou uma mãe ruim", "desperdicei minha formação". É a voz mais cruel e a menos verdadeira.',
+    life: 'Quando se pegar julgando ("não fiz nada hoje"), troque por observação ("hoje cuidei de dois seres humanos inteiros").' },
+  { name: 'Tempo psicológico', type: 'drain', tag: 'drena',
+    body: 'Viver na cabeça — remoendo o passado (culpa) ou ensaiando o futuro (ansiedade) — em vez do agora. É diferente do tempo do relógio. A depressão vive quase inteiramente no tempo psicológico.',
+    life: 'Enquanto dá banho no bebê, sua mente pode estar na lista de tarefas. Voltar para a água morna e a pele dele é sair do tempo psicológico.' },
+  { name: 'Eu conceitual', type: 'drain', tag: 'drena',
+    body: 'A história que você conta sobre quem você é: "sou a arquiteta que não exerceu", "sou a que tem depressão". São rótulos, não a verdade total de você. O eu conceitual é uma narrativa — e narrativas podem ser reescritas.',
+    life: 'Você é muito mais do que qualquer rótulo. "Mãe em casa" não é menos do que "arquiteta atuante" — é uma fase, não uma definição final.' },
+  { name: 'Desperdício de energia', type: 'drain', tag: 'drena',
+    body: 'O que sobra quando você resiste, julga e vive no tempo psicológico: exaustão sem ter feito tanto fisicamente. A maior parte do nosso cansaço é mental e emocional, não físico.',
+    life: 'Preocupar-se com o que não pode controlar é o maior dreno. Identifique uma preocupação recorrente e pratique soltá-la.' },
+
+  { name: 'Soltar', type: 'flow', tag: 'recarrega',
+    body: 'Abrir a mão. Não é desistir nem não se importar — é parar de segurar com força o que não está sob seu controle. Soltar o controle do resultado, das expectativas, da imagem perfeita.',
+    life: 'Soltar a louça de hoje para brincar com seu filho. A louça espera; a infância dele não.' },
+  { name: 'Aceitação', type: 'flow', tag: 'recarrega',
+    body: 'Dizer "sim" ao que já é, antes de tentar mudar. Aceitar não é gostar — é parar de gastar energia negando a realidade. Da aceitação nasce a ação clara; da negação só nasce cansaço.',
+    life: 'Aceitar que hoje você está cansada (em vez de se cobrar) libera energia para fazer o pouco que importa de verdade.' },
+  { name: 'Flexibilidade', type: 'flow', tag: 'recarrega',
+    body: 'A capacidade de mudar de plano sem desmoronar. Com crianças, o plano muda o tempo todo. A rigidez quebra; a flexibilidade dança com o imprevisto.',
+    life: 'O passeio cancelou porque o bebê está resfriado? Flexibilidade é inventar um piquenique na sala em vez de lamentar o dia perdido.' },
+  { name: 'Confiar na vida', type: 'flow', tag: 'recarrega',
+    body: 'A crença profunda de que você será sustentada, mesmo sem ver o caminho inteiro. É o oposto do controle ansioso. Para quem tem fé, é confiar em Deus; é saber que você não carrega tudo sozinha.',
+    life: 'Você não precisa ter o futuro profissional resolvido hoje. Confiar é dar um passo de cada vez, sabendo que o próximo aparece.' },
+  { name: 'Presença', type: 'flow', tag: 'recarrega',
+    body: 'Estar inteira onde seu corpo está. É o antídoto do tempo psicológico e a maior dádiva que você pode dar a seus filhos — e a si mesma. A presença não custa tempo extra; é uma qualidade de atenção.',
+    life: 'Cinco minutos de presença total com seu filho valem mais que uma tarde inteira de presença pela metade.' },
+  { name: 'Atenção', type: 'flow', tag: 'recarrega',
+    body: 'Para onde você dirige sua consciência. A atenção é como a água: o que você rega, cresce. Regar gratidão faz crescer gratidão; regar falta faz crescer falta.',
+    life: 'No fim do dia, dirija a atenção para 3 coisas que deram certo, por menores que sejam. Treina o cérebro a ver o que funciona.' },
+  { name: 'Economia de energia', type: 'flow', tag: 'recarrega',
+    body: 'O resultado natural de viver no fluxo: você gasta menos lutando e sobra mais para viver. Não é fazer menos — é fazer sem o atrito interno do "eu não queria, eu deveria, e se".',
+    life: 'Rotinas simples e decisões antecipadas (cardápio, roupas) economizam a energia mental para o que importa: estar com sua família.' },
+
+  { name: 'Abertura da 4ª esfera', type: 'bridge', tag: 'ponte',
+    body: 'O chakra do coração (Anahata) — o centro da compaixão, do amor que não exige nada em troca, inclusive por você mesma. Abri-lo é deixar de se defender de quem você é e permitir-se receber amor e cuidado.',
+    life: 'Começa por dentro: tratar a si mesma com a mesma ternura com que você trata seus filhos quando eles erram.' },
+  { name: 'Viver no flow', type: 'bridge', tag: 'ponte',
+    body: 'Aquele estado em que a ação flui sem esforço, o tempo passa diferente e você se sente viva. Acontece quando há presença + atenção + algo que te absorve. É o oposto do dia no piloto automático.',
+    life: 'Você já sentiu isso projetando algo. Pode sentir de novo brincando de construir com as crianças ou desenhando uma planta.' },
+  { name: 'Intenção', type: 'bridge', tag: 'ponte',
+    body: 'A direção consciente que você dá ao dia ou à ação, antes de começar. É diferente de meta (que é resultado). A intenção é o "como" você quer estar: presente, gentil, paciente.',
+    life: 'Defina uma intenção pela manhã: "hoje quero responder com calma, não reagir". Isso muda o tom do dia inteiro.' },
+  { name: 'Compartilhar o que sinto', type: 'bridge', tag: 'ponte',
+    body: 'Tirar o sentimento de dentro e colocá-lo entre você e alguém de confiança. O não-dito apodrece; o compartilhado alivia. É um músculo, especialmente para quem aprendeu a carregar sozinha.',
+    life: 'Diga ao esposo "hoje me senti sobrecarregada" sem precisar que ele resolva. Apenas ser ouvida já muda tudo.' },
+  { name: 'Criatividade', type: 'bridge', tag: 'ponte',
+    body: 'Sua linguagem natural — você é arquiteta. Criar não é luxo; é uma necessidade da sua alma que, quando reprimida, vira inquietação. Criatividade não é só projeto grande: é como você arruma a casa, cozinha, brinca.',
+    life: 'Reservar pequenos espaços criativos (mesmo 20 min) é remédio para a depressão e combustível para a autoestima.' },
+  { name: 'Relacionamento', type: 'bridge', tag: 'ponte',
+    body: 'O espelho onde a gente cresce. Tanto com o esposo quanto com os filhos, o relacionamento revela seus padrões e oferece a chance de curá-los — pela presença, não pela perfeição.',
+    life: 'Um relacionamento sadio se constrói nos pequenos momentos diários, não nos grandes gestos raros.' },
+  { name: 'Aumento de energia', type: 'bridge', tag: 'ponte',
+    body: 'O que acontece naturalmente quando você sai do caminho que drena e entra no que recarrega. Energia não é só descanso físico — vem de propósito, conexão, criatividade e presença.',
+    life: 'Note o que te dá energia (criar, rir com as crianças, oração) e o que tira (telas, comparação, autocrítica). Faça mais do primeiro.' },
+  { name: 'Essência', type: 'flow', tag: 'recarrega',
+    body: 'Quem você é por baixo de todos os rótulos, papéis e histórias. A essência não nasceu na faculdade nem some na maternidade. Ela é constante, serena, e está sempre aqui — esperando você parar de correr para encontrá-la.',
+    life: 'Sua essência não é "mãe" nem "arquiteta" — esses são papéis. Você é a consciência tranquila que está por trás de todos eles.' },
+  { name: 'Sistema simpático', type: 'drain', tag: 'drena',
+    body: 'O modo "acelerador" do corpo: luta ou fuga, coração acelerado, mente em alerta. Essencial para emergências, tóxico quando ligado o dia todo. O estresse crônico mantém ele ativado — e isso esgota e adoece.',
+    life: 'Sinais de que está nele: ombros tensos, respiração curta, irritação fácil. É o convite para pausar e respirar fundo.' },
+  { name: 'Sistema parassimpático', type: 'flow', tag: 'recarrega',
+    body: 'O modo "freio" do corpo: descanso, digestão, reparação. É onde a cura acontece. Respiração lenta, presença e segurança o ativam. Viver no fluxo é, fisiologicamente, viver mais no parassimpático.',
+    life: 'Respirar devagar (expiração mais longa que a inspiração) liga esse sistema em segundos. Funciona até no meio do caos.' },
+  { name: 'A Doença Como Caminho', type: 'bridge', tag: 'ponte',
+    body: 'O livro de Dethlefsen e Dahlke propõe que sintomas físicos e emocionais são mensageiros: mostram o que a alma precisa integrar. A depressão, nessa visão, não é só inimiga — é um sinal de que algo em você pede para ser ouvido e transformado.',
+    life: 'Em vez de "por que isso aconteceu comigo?", a pergunta que cura é "o que isso veio me mostrar sobre o que preciso acolher?"' },
+];
+
+const wordsEl = document.getElementById('words');
+words.forEach((w, i) => {
+  const dotClass = w.type === 'drain' ? 'dot-drain' : w.type === 'flow' ? 'dot-flow' : 'dot-bridge';
+  const tagClass = w.type === 'drain' ? 'tag-drain' : w.type === 'flow' ? 'tag-flow' : 'tag-bridge';
+  const card = document.createElement('div');
+  card.className = 'word-card';
+  card.innerHTML = `
+    <div class="word-head">
+      <div class="word-dot ${dotClass}"></div>
+      <div class="word-name">${w.name}</div>
+      <div class="word-tag ${tagClass}">${w.tag}</div>
+      <div class="word-chevron">⌄</div>
+    </div>
+    <div class="word-body">
+      ${w.body}
+      <div class="word-life">${w.life}</div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('open'));
+  wordsEl.appendChild(card);
+});
+
+// ─── CHARTS ───
+const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+const txtColor = isDark ? '#b0a3a8' : '#6b5e64';
+const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
+
+const ROSE = '#C0728E', SAGE = '#639922', GOLD = '#BA7517', PLUM = '#7F6BBB', TEAL = '#1D9E75';
+
+function makeCharts() {
+  // Chart 1: energy balance
+  new Chart(document.getElementById('chartBalance'), {
+    type: 'bar',
+    data: {
+      labels: ['Resistência','Julgamento','Ego','Tempo\npsicológico','Aceitação','Presença','Criatividade','Confiar\nna vida'],
+      datasets: [{
+        label: 'Impacto na energia',
+        data: [-8, -7, -6, -7, 7, 9, 8, 8],
+        backgroundColor: [ROSE, ROSE, ROSE, ROSE, SAGE, SAGE, SAGE, SAGE],
+        borderRadius: 6,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: gridColor }, ticks: { color: txtColor, font: {size: 11} }, title: { display: true, text: 'drena  ←   0   →  recarrega', color: txtColor, font: {size: 11} } },
+        y: { grid: { display: false }, ticks: { color: txtColor, font: {size: 11} } }
+      }
+    }
+  });
+
+  // Chart 2: seesaw over the day
+  new Chart(document.getElementById('chartSeesaw'), {
+    type: 'line',
+    data: {
+      labels: ['Acordar','Manhã','Meio-dia','Tarde','Noite','Dormir'],
+      datasets: [
+        { label: 'Resistência', data: [7,6,5,4,3,2], borderColor: ROSE, backgroundColor: 'transparent', tension: 0.4, borderWidth: 2, pointRadius: 4, pointBackgroundColor: ROSE },
+        { label: 'Aceitação', data: [3,4,5,6,7,8], borderColor: SAGE, backgroundColor: 'transparent', tension: 0.4, borderWidth: 2, pointRadius: 4, pointBackgroundColor: SAGE },
+        { label: 'Energia disponível', data: [3,4,5,6,7,8], borderColor: TEAL, backgroundColor: 'transparent', tension: 0.4, borderWidth: 2, borderDash: [5,4], pointRadius: 0 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { color: txtColor, font: {size: 11}, usePointStyle: true, boxWidth: 8 } } },
+      scales: {
+        x: { grid: { color: gridColor }, ticks: { color: txtColor, font: {size: 11} } },
+        y: { grid: { color: gridColor }, ticks: { color: txtColor, font: {size: 11} }, min: 0, max: 10 }
+      }
+    }
+  });
+
+  // Chart 3: radar — flourishing profile
+  new Chart(document.getElementById('chartRadar'), {
+    type: 'radar',
+    data: {
+      labels: ['Presença','Aceitação','Criatividade','Confiança','Autocuidado','Conexão'],
+      datasets: [
+        { label: 'Onde você costuma estar', data: [4,3,3,4,3,5], borderColor: ROSE, backgroundColor: 'rgba(192,114,142,0.12)', borderWidth: 2, pointBackgroundColor: ROSE },
+        { label: 'Para onde você caminha', data: [8,8,8,8,8,8], borderColor: SAGE, backgroundColor: 'rgba(99,153,34,0.12)', borderWidth: 2, pointBackgroundColor: SAGE }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { color: txtColor, font: {size: 11}, usePointStyle: true, boxWidth: 8 } } },
+      scales: {
+        r: {
+          grid: { color: gridColor }, angleLines: { color: gridColor },
+          pointLabels: { color: txtColor, font: {size: 11} },
+          ticks: { display: false, stepSize: 2 }, min: 0, max: 10
+        }
+      }
+    }
+  });
+}
+
+// ─── GAME ───
+const scenarios = [
+  {
+    text: 'São 3h da manhã. O bebê de 10 meses acorda chorando pela terceira vez. Você está exausta.',
+    choices: [
+      { txt: 'Penso "isso não deveria estar acontecendo, preciso dormir" e me revolto.', flow: false, fb: 'A resistência ao que já está acontecendo dobra o cansaço: além do sono perdido, vem a luta interna. O bebê acorda de qualquer jeito — sofrer contra isso só drena mais.' },
+      { txt: 'Respiro, aceito "ele precisa de mim agora" e vou com suavidade.', flow: true, fb: 'Aceitação não tira o cansaço, mas tira o sofrimento extra. Você economiza a energia que gastaria lutando contra a realidade — e ainda chega mais doce ao seu filho.' }
+    ]
+  },
+  {
+    text: 'Você vê a casa bagunçada, a louça acumulada, e pensa na sua formação de arquiteta que não exerceu.',
+    choices: [
+      { txt: 'Me julgo: "desperdicei meu potencial, sou uma mãe que não dá conta".', flow: false, fb: 'O julgamento é o combustível da depressão. Ele transforma uma fase da vida em uma sentença sobre seu valor. A bagunça é temporária; o rótulo que você cola em si mesma machuca por dentro.' },
+      { txt: 'Lembro: "estou criando dois seres humanos — isso é trabalho real e nobre".', flow: true, fb: 'Trocar julgamento por reconhecimento muda tudo. Sua formação não evaporou; está em pausa, não perdida. E cuidar dos filhos é uma das coisas mais importantes que existem.' }
+    ]
+  },
+  {
+    text: 'Seu filho de 4 anos quer que você brinque, mas sua cabeça está numa lista enorme de tarefas.',
+    choices: [
+      { txt: 'Brinco com o corpo presente mas a mente na lista, sem realmente estar ali.', flow: false, fb: 'Isso é viver no tempo psicológico: o corpo num lugar, a mente em outro. Cansa porque você faz duas coisas e não aproveita nenhuma. E as crianças sentem quando não estamos inteiras.' },
+      { txt: 'Largo a lista por 10 minutos e mergulho de verdade na brincadeira.', flow: true, fb: 'Presença total por pouco tempo vale mais que presença pela metade por horas. A lista espera. Esses 10 minutos enchem o copo dele — e o seu, porque a presença recarrega quem a pratica.' }
+    ]
+  },
+  {
+    text: 'Você se sente sobrecarregada e triste, mas seu esposo chega do trabalho sem perceber.',
+    choices: [
+      { txt: 'Guardo tudo para não incomodar e espero que ele adivinhe.', flow: false, fb: 'O não-dito apodrece e gera distância. Esperar que o outro adivinhe quase sempre termina em ressentimento. Carregar sozinha é um padrão antigo que cansa e isola.' },
+      { txt: 'Compartilho: "hoje me senti sobrecarregada, preciso de um abraço".', flow: true, fb: 'Compartilhar o que sente é coragem e cura. Você não precisa que ele resolva — só que escute. Isso fortalece o relacionamento e te tira da solidão do peso carregado sozinha.' }
+    ]
+  },
+  {
+    text: 'Surge a ideia de fazer um curso para voltar a trabalhar, mas vem o medo: "e se eu não der conta de tudo?".',
+    choices: [
+      { txt: 'Desisto antes de tentar, achando que preciso ter tudo resolvido primeiro.', flow: false, fb: 'O medo de não controlar o futuro inteiro paralisa. Ninguém tem tudo resolvido antes de começar. Esperar a certeza total é esperar para sempre.' },
+      { txt: 'Dou um passo pequeno e confio que o caminho se revela andando.', flow: true, fb: 'Confiar na vida é dar um passo de cada vez sem ver a escada inteira. Um curso curto, um projeto pequeno. Você não precisa da colheita hoje — só plantar a semente. O resto se organiza no caminho.' }
+    ]
+  }
+];
+
+let currentScenario = 0;
+let energy = 50;
+
+function renderScenario() {
+  const s = scenarios[currentScenario];
+  document.getElementById('scenarioNum').textContent = `Momento ${currentScenario + 1} de ${scenarios.length}`;
+  document.getElementById('scenarioText').textContent = s.text;
+  const choicesEl = document.getElementById('choices');
+  choicesEl.innerHTML = '';
+  s.choices.forEach((c) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = c.txt;
+    btn.onclick = () => pickChoice(c);
+    choicesEl.appendChild(btn);
+  });
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('gameNext').className = 'game-next';
+}
+
+function pickChoice(c) {
+  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+  energy += c.flow ? 12 : -10;
+  energy = Math.max(0, Math.min(100, energy));
+  updateEnergy();
+  const fb = document.getElementById('feedback');
+  fb.textContent = c.fb;
+  fb.className = 'feedback show ' + (c.flow ? 'flow' : 'drain');
+  document.getElementById('gameNext').className = 'game-next show';
+  if (currentScenario === scenarios.length - 1) {
+    document.getElementById('gameNext').textContent = 'ver resultado →';
+  }
+}
+
+function nextScenario() {
+  currentScenario++;
+  if (currentScenario >= scenarios.length) {
+    showResult();
+  } else {
+    renderScenario();
+  }
+}
+
+function updateEnergy() {
+  document.getElementById('energyFill').style.width = energy + '%';
+  document.getElementById('energyValue').textContent = Math.round(energy);
+  const state = document.getElementById('energyState');
+  if (energy >= 75) state.textContent = 'em paz e fluindo';
+  else if (energy >= 55) state.textContent = 'equilíbrio';
+  else if (energy >= 35) state.textContent = 'um pouco drenada';
+  else state.textContent = 'precisando de cuidado';
+}
+
+function showResult() {
+  document.getElementById('gamePlay').style.display = 'none';
+  const res = document.getElementById('gameResult');
+  res.className = 'game-result show';
+  const title = document.getElementById('resultTitle');
+  const body = document.getElementById('resultBody');
+  if (energy >= 75) {
+    title.textContent = 'Você encontrou o fluxo';
+    body.textContent = 'Cada escolha de aceitar, estar presente e confiar encheu sua energia. Esse é o caminho — não a perfeição, mas a direção. Na vida real você vai oscilar, e tudo bem. O importante é conhecer o caminho de volta.';
+  } else if (energy >= 50) {
+    title.textContent = 'Você está aprendendo a dançar';
+    body.textContent = 'Alguns momentos drenaram, outros recarregaram — como na vida real. O simples fato de perceber a diferença já é metade do caminho. Seja gentil consigo nos dias em que cair no caminho que drena.';
+  } else {
+    title.textContent = 'Um convite ao autocuidado';
+    body.textContent = 'A energia ficou baixa, e isso é uma mensagem, não uma falha. Talvez você esteja carregando muito sozinha. Seja tão gentil consigo quanto seria com uma amiga querida — e lembre que pedir ajuda é sabedoria, não fraqueza.';
+  }
+}
+
+function restartGame() {
+  currentScenario = 0;
+  energy = 50;
+  updateEnergy();
+  document.getElementById('gameResult').className = 'game-result';
+  document.getElementById('gamePlay').style.display = 'block';
+  renderScenario();
+}
+
+// init
+updateEnergy();
+renderScenario();
+setTimeout(makeCharts, 100);
+</script>
+</body>
+</html>
