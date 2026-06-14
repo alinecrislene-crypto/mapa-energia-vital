@@ -12,3 +12,7 @@ Abra o arquivo `index.html` em qualquer navegador — nenhuma instalação neces
 - CSS3
 - JavaScript
 - [Chart.js](https://www.chartjs.org/) para visualização de dados
+
+## Licença
+
+Este projeto é de uso pessoal e livre para estudo.
